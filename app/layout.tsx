@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Link from "next/link";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -18,12 +19,24 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  return (
+  return(
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">{children}
+        {/* yha pe ye yh children hai jisme pages aajae rhe hai   .,CHILDREN MEIN HI PAGES RENDER HOTE HAI  */}
+
+<nav className="bg-gray-800 text-white-p-4 flex gap-4">
+  <Link href="/">HOME</Link>
+  <Link href="/api">API</Link>
+  <Link href="/home/vikalp">VIKALP</Link>
+  <Link href="/home">HOMIE</Link>
+  <Link href="/about">ABOUT</Link>
+  {/* here problem yh hai ki jab bhi pages ka routes change hoga then , reload horha hai ( means network kh rha hai isko compnay accept nhi krti solution is  USE LINK INSTEAD OF ANCHOR TAG) */}
+</nav>
+
+      </body>
     </html>
   );
 }
